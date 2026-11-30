@@ -53,6 +53,8 @@ export function createJsonStore(file = config.dbFile) {
 
   return {
     kind: 'json',
+    async initialize() {},
+    async close() {},
     /** vrai si le fichier existait déjà */
     isEmpty: () => db.users.length === 0 && db.trips.length === 0,
     /** Remplace tout le contenu (utilisé par le seed). */

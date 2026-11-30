@@ -1,6 +1,12 @@
-// Point d'entrée UNIQUE de la couche données.
-// Pour brancher la vraie base : créez ./mongoStore.js (ou sqlStore.js) qui respecte
-// l'interface décrite dans jsonStore.js, puis changez la ligne ci-dessous.
+// Point d'entrée unique de la couche données.
 import { createJsonStore } from './jsonStore.js';
+import { createPostgresStore } from './postgresStore.js';
+import { config } from '../config.js';
 
-export const store = createJsonStore();
+if (!['json', 'postgres'].includes(config.dbType)) {
+  throw new Error(`DB_TYPE invalide : ${config.dbType}. Valeurs acceptées : json, postgres.`);
+}
+
+export const store = config.dbType === 'postgres'
+  ? createPostgresStore()
+  : createJsonStore();

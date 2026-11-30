@@ -14,10 +14,10 @@ npm install
 npm run server:install      # dépendances du serveur
 cp .env.example .env        # (optionnel) VITE_API_URL=/api par défaut
 
-# terminal 1 — API de démonstration  → http://localhost:5000/api
+# terminal 1 — API de démonstration  → http://localhost:3000/api
 npm run server
 
-# terminal 2 — interface             → http://localhost:5173
+# terminal 2 — interface             → http://<IP-LOCALE-DU-PC>:5173
 npm run dev
 ```
 
@@ -39,6 +39,16 @@ Le rôle (`client` / `driver`) vient du serveur : après connexion, un chauffeur
 
 ### Tests
 `npm run server:test` — test de bout en bout du serveur (auth, réservations, course sur un même siège, QR valide / périmé / falsifié, embarquement, statuts du trajet, profil).
+
+## Utiliser PostgreSQL (par ex. dans une VM Ubuntu)
+
+Le backend Express se connecte directement à PostgreSQL. Dans `server/`, copiez `.env.example` vers `.env`, puis renseignez `DB_HOST` avec l'adresse IP/DNS de la VM Ubuntu, ainsi que `DB_PORT`, `DB_NAME`, `DB_USER` et `DB_PASSWORD`. `localhost` ne convient que si Node.js et PostgreSQL tournent sur la même machine. Le serveur Ubuntu doit autoriser les connexions réseau PostgreSQL sur le port configuré.
+
+Installez les dépendances (`npm run server:install`), puis démarrez l'API avec `npm run server`. Au démarrage, le serveur crée son schéma dédié `transtu` et ses tables `users`, `trips` et `reservations` dans la base configurée. Il ne modifie pas les tables préexistantes et ne copie pas automatiquement les données d'un autre projet. Si vos données sont dans d'autres tables, elles doivent être importées/mappées séparément.
+
+Avec PostgreSQL, le seed de démonstration est désactivé par défaut pour éviter d'insérer des comptes de test dans une base réelle. Pour l'activer volontairement sur une base vide, définissez `SEED_DEMO=true`. Sans seed, chargez vos trajets, chauffeurs et autres données dans les tables `transtu` avant d'utiliser l'app. Le stockage JSON reste le comportement par défaut quand `DB_TYPE` n'est pas défini.
+
+Attention : `npm --prefix server run seed` remplace les données des tables `transtu`; pour l'autoriser avec PostgreSQL, définissez d'abord `SEED_DEMO=true` dans `server/.env`.
 
 ## Brancher votre vrai backend
 
@@ -74,7 +84,7 @@ Tout est désactivé pour les personnes qui ont réglé leur système sur « ré
 
 Bouton dans la barre du haut (ordinateur). Il ouvre l'application **réelle** dans une iframe aux dimensions d'un iPhone (15 Pro, 15 Pro Max, SE). Même session, même JWT, navigation interactive. « Quitter l'aperçu » (ou Échap) ramène à la page où vous étiez.
 Sur un vrai téléphone, le site est responsive (barre d'onglets en bas) et le bouton est masqué.
-Pour l'ouvrir depuis un téléphone du même réseau : `http://IP-du-PC:5173` (le proxy Vite redirige `/api` vers le serveur, pas de CORS à régler).
+Pour l'ouvrir depuis un téléphone du même réseau : `http://<IP-LOCALE-DU-PC>:5173` (le proxy Vite redirige `/api` vers le serveur, pas de CORS à régler).
 
 ## Structure
 

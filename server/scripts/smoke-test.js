@@ -4,6 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'transtu-'));
+process.env.DB_TYPE = 'json';
 process.env.DB_FILE = path.join(tmp, 'db.json');
 
 const { createApp } = await import('../src/app.js');

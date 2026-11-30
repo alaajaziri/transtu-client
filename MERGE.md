@@ -113,7 +113,23 @@ Contenu : `TRANSTU1.<numéro>.<signature>` — ex. `TRANSTU1.TR-8F3K2Q.b3Jp3x9dQ
 
 ---
 
-## 4. Option A — brancher MongoDB / SQL
+## 4. Option A — brancher PostgreSQL
+
+Le serveur inclut maintenant `server/src/store/postgresStore.js`. Pour l'utiliser, copiez
+`server/.env.example` vers `server/.env`, renseignez les paramètres PostgreSQL (`DB_HOST`, `DB_PORT`,
+`DB_NAME`, `DB_USER`, `DB_PASSWORD`), puis définissez `DB_TYPE=postgres`. Au démarrage, le store crée
+les tables dans le schéma `transtu`; le store JSON reste la valeur par défaut. Le seed de démonstration
+est désactivé par défaut avec PostgreSQL (`SEED_DEMO=true` l'active explicitement).
+
+Les tables préexistantes ne sont pas modifiées ni importées automatiquement : les colonnes attendues
+sont définies par `server/src/store/postgresStore.js`. Importez vos données dans le schéma `transtu`
+ou adaptez ce store à votre schéma existant. L'utilisateur PostgreSQL doit pouvoir créer le schéma et
+les tables au premier démarrage.
+
+Les contraintes de réservation sont garanties par des index uniques partiels PostgreSQL. L'erreur
+d'une réservation concurrente sur un siège ou par le même passager est renvoyée avec HTTP 409.
+
+### Option MongoDB / autre SQL
 
 1. Lisez l'interface en tête de `server/src/store/jsonStore.js` :
    ```

@@ -7,7 +7,7 @@ let base = process.env.VITE_API_URL;
 if (!base) {
   try { base = /VITE_API_URL=(.+)/.exec(readFileSync(new URL('../.env', import.meta.url), 'utf8'))?.[1]?.trim(); } catch { /* pas de .env */ }
 }
-base = (base || 'http://localhost:5000/api').replace(/\/+$/, '');
+base = (base || 'http://192.168.1.28:3000/api').replace(/\/+$/, '');
 const token = process.env.TOKEN;
 const ID = process.env.SAMPLE_ID || '1';
 

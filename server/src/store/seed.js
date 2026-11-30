@@ -5,7 +5,7 @@
 import bcrypt from 'bcryptjs';
 import { fileURLToPath } from 'node:url';
 import { config } from '../config.js';
-import { createJsonStore } from './jsonStore.js';
+import { store } from './index.js';
 import { newReservationNumber } from '../services/numbers.js';
 
 const OFFSET = '+01:00'; // Tunisie : UTC+1 toute l'année
@@ -104,10 +104,14 @@ export async function seedStore(store) {
 
 // `npm run seed` (ou --reset)
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const store = createJsonStore();
+  if (store.kind === 'postgres' && !config.seedDemo) {
+    throw new Error('Refusing to replace PostgreSQL data. Set SEED_DEMO=true in server/.env to confirm.');
+  }
+  await store.initialize();
   await seedStore(store);
-  console.log('✓ Base de démonstration créée :', config.dbFile);
+  console.log(`✓ Base de démonstration créée (${store.kind}${store.kind === 'json' ? ` : ${config.dbFile}` : ''}).`);
   console.log('  Client   :', DEMO_ACCOUNTS.client.email, '/', DEMO_ACCOUNTS.client.password);
   console.log('  Chauffeur:', DEMO_ACCOUNTS.driver1.email, '/', DEMO_ACCOUNTS.driver1.password);
   console.log('  Chauffeur:', DEMO_ACCOUNTS.driver2.email, '/', DEMO_ACCOUNTS.driver2.password);
+  await store.close();
 }
