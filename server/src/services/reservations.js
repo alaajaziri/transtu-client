@@ -6,6 +6,15 @@ import { newReservationNumber } from './numbers.js';
 
 const isActive = (r) => r.status !== 'cancelled';
 
+/** Nombre maximal de réservations à venir (non annulées) par compte. */
+export const MAX_RESERVATIONS = 3;
+
+async function countUpcoming(userId) {
+  const list = (await store.reservations.listByUser(userId)).filter(isActive);
+  const trips = await Promise.all(list.map((r) => store.trips.get(r.tripId)));
+  return trips.filter((t) => t && isFuture(t)).length;
+}
+
 export async function occupiedSeats(tripId) {
   const list = await store.reservations.listByTrip(tripId);
   return list.filter(isActive).map((r) => String(r.seatNumber));
@@ -56,6 +65,11 @@ export function create(user, { tripId, seatNumber }) {
       throw conflict('Vous avez déjà une réservation sur ce trajet.');
     }
     if (active.some((r) => r.seatNumber === seat)) throw conflict(`Le siège ${seat} est déjà réservé. Choisissez-en un autre.`);
+
+    // Vérifié sous le verrou : deux demandes simultanées ne peuvent pas dépasser la limite.
+    if (await countUpcoming(user.id) >= MAX_RESERVATIONS) {
+      throw conflict(`Limite atteinte : ${MAX_RESERVATIONS} réservations à venir maximum par compte. Annulez-en une pour réserver à nouveau.`);
+    }
 
     let number;
     do { number = newReservationNumber(); } while (await store.reservations.findByNumber(number));

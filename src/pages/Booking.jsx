@@ -5,7 +5,10 @@ import Ransom from '../components/collage/Ransom';
 import { useAsync } from '../hooks/useAsync';
 import { tripService } from '../services/tripService';
 import { reservationService } from '../services/reservationService';
-import { fmtLong, fmtPrice, fmtTime } from '../utils/format';
+import { fmtLong, fmtPrice, fmtTime, isUpcoming } from '../utils/format';
+import { MAX_RESERVATIONS } from '../config/limits';
+import Sticker from '../components/collage/Sticker';
+import RouteMap from '../components/collage/RouteMap';
 import SeatPicker from '../components/SeatPicker';
 import Icon from '../components/Icons';
 import { Alert, ErrorBox, Spinner } from '../components/ui';
@@ -15,6 +18,7 @@ export default function Booking() {
   const nav = useNavigate();
   const { user } = useAuth();
   const { data: st, loading, error, reload } = useAsync(() => tripService.seatState(id), [id]);
+  const mine = useAsync(() => reservationService.mine(), []);
   const [seat, setSeat] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -29,6 +33,10 @@ export default function Booking() {
   const t = st.trip;
   const past = t.departureAt && t.departureAt < new Date();
 
+  // Le serveur reste seul juge ; ceci évite juste de proposer une réservation qui serait refusée.
+  const used = (mine.data || []).filter(isUpcoming).length;
+  const limitReached = used >= MAX_RESERVATIONS;
+
   const confirm = async () => {
     setBusy(true); setErr('');
     try {
@@ -39,6 +47,7 @@ export default function Booking() {
       setErr(ex.message);
       setSeat('');
       reload(); // le backend a tranché : on recharge l'état réel des sièges
+      mine.reload();
     } finally { setBusy(false); }
   };
 
@@ -50,10 +59,19 @@ export default function Booking() {
       </header>
 
       {past && <Alert tone="warn">Ce trajet est déjà parti.</Alert>}
+      {limitReached && (
+        <Alert tone="warn" action={<Link to="/reservations" className="btn btn-sm">Mes réservations</Link>}>
+          Limite atteinte : {MAX_RESERVATIONS} réservations à venir maximum par compte. Annulez-en une pour réserver à nouveau.
+        </Alert>
+      )}
       {err && <Alert action={created ? <Link to="/reservations" className="btn btn-sm">Mes réservations</Link> : null}>{err}</Alert>}
 
       <div className="booking">
-        <section className="panel">
+        <section className="panel seat-panel">
+          <RouteMap from={t.from} to={t.to} />
+          <Sticker name="suitcase" size={84} tilt={-10} className="seat-deco d1" />
+          <Sticker name="magnifier" size={72} tilt={9} className="seat-deco d2" />
+          <Sticker name="clock" size={78} tilt={-6} className="seat-deco d3" />
           <SeatPicker state={st} selected={seat} onSelect={setSeat} />
         </section>
 
@@ -71,7 +89,15 @@ export default function Booking() {
             <div><dt>Siège</dt><dd>{seat ? <b className="chip-seat">{seat}</b> : <span className="muted">à choisir</span>}</dd></div>
             <div className="total"><dt>Prix</dt><dd>{fmtPrice(t.price)}</dd></div>
           </dl>
-          <button className="btn btn-primary btn-lg block" disabled={!seat || busy || past} onClick={confirm}>
+          {mine.data && (
+            <div className="quota">
+              <span>Mes réservations : {used} / {MAX_RESERVATIONS}</span>
+              <span className="quota-dots" aria-hidden="true">
+                {Array.from({ length: MAX_RESERVATIONS }, (_, i) => <i key={i} className={i < used ? 'on' : ''} />)}
+              </span>
+            </div>
+          )}
+          <button className="btn btn-primary btn-lg block" disabled={!seat || busy || past || limitReached} onClick={confirm}>
             {busy ? 'Confirmation…' : 'Confirmer la réservation'}
           </button>
           <p className="muted small">La disponibilité du siège est vérifiée par le serveur au moment de la confirmation.</p>

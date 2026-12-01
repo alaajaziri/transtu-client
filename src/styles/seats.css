@@ -1,0 +1,113 @@
+/* ============ Fauteuils et car (style collage) ============ */
+.chair, .chair-key { --c: #4d68a6; --c-dark: #33497d; --c-light: #6d87c2; --cw: 56px; }
+.chair { width: var(--cw); padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; border-radius: 10px;
+  transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); }
+.chair-art { width: 100%; height: auto; overflow: visible; filter: drop-shadow(2px 3px 1px #1b1a2e55); }
+.ch-sticker { fill: #fffaf0; stroke: #fffaf0; stroke-width: 6; stroke-linejoin: round; }
+.ch-main, .ch-dark, .ch-light, .ch-arm { stroke: #1b1a2e; stroke-width: 1.5; transition: fill .15s; }
+.ch-main { fill: var(--c); } .ch-dark { fill: var(--c-dark); } .ch-light { fill: var(--c-light); }
+.ch-arm { fill: #2b2a3d; } .ch-leg { fill: #1b1a2e; }
+.ch-stitch { fill: none; stroke: #fffaf0; stroke-width: 1; stroke-dasharray: 3 2.5; opacity: .75; }
+.ch-num { font: 400 15px var(--f-display, serif); fill: #fffaf0; text-anchor: middle; stroke: #1b1a2e; stroke-width: 3; paint-order: stroke; }
+
+/* survol / clavier : jaune ; sélection : vert */
+.chair:not(:disabled):not(.is-sel):hover, .chair:not(:disabled):not(.is-sel):focus-visible {
+  --c: #f6b91c; --c-dark: #d18f00; --c-light: #ffd451; transform: translateY(-4px) rotate(-4deg) scale(1.08); }
+.chair.is-sel { --c: #25a055; --c-dark: #167039; --c-light: #47c276; transform: translateY(-3px) scale(1.1); animation: chair-pick .4s ease; }
+.chair.is-cur:not(.is-sel) { --c: #e4391f; --c-dark: #a92512; --c-light: #f26a50; }
+.chair.is-occ { --c: #bdb6a6; --c-dark: #9d968a; --c-light: #d3cdbf; cursor: not-allowed; }
+.chair.is-occ .chair-art { opacity: .7; filter: none; }
+@keyframes chair-pick { 40% { transform: translateY(-9px) rotate(5deg) scale(1.18); } }
+
+.chair-key { display: inline-block; width: 30px; line-height: 0; }
+.chair-key.is-hover { --c: #f6b91c; --c-dark: #d18f00; --c-light: #ffd451; }
+.chair-key.is-sel { --c: #25a055; --c-dark: #167039; --c-light: #47c276; }
+.chair-key.is-occ { --c: #bdb6a6; --c-dark: #9d968a; --c-light: #d3cdbf; }
+.chair-key.is-cur { --c: #e4391f; --c-dark: #a92512; --c-light: #f26a50; }
+
+/* ---------- le car vu de dessus ---------- */
+.coach { position: relative; margin: 6px 22px; isolation: isolate; background: #e4391f; border: 3px solid #1b1a2e;
+  border-radius: 74px 74px 30px 30px; padding: 0 12px; box-shadow: 0 0 0 6px #fffaf0, 8px 12px 0 6px #1b1a2e33; }
+.coach-nose { position: relative; display: grid; justify-items: center; gap: 8px; padding: 14px 20px 12px; }
+.coach-sign { font: 400 1rem var(--f-circus, serif); letter-spacing: .12em; background: #1b1a2e; color: #f6ab1c; padding: 2px 16px; border-radius: 4px; }
+.coach-windscreen { width: 100%; height: 38px; border: 3px solid #1b1a2e; border-radius: 40px 40px 10px 10px;
+  background: linear-gradient(115deg, #9fd3df 40%, #e6f7fa 41% 52%, #9fd3df 53%); }
+.coach-light { position: absolute; top: 22px; width: 17px; height: 17px; border-radius: 50%; background: #ffe28a; border: 3px solid #1b1a2e; }
+.coach-light.left { left: 12px; } .coach-light.right { right: 12px; }
+.coach-cabin { background: #fbf4e4 radial-gradient(#1b1a2e1c 1px, transparent 1.3px) 0 0 / 7px 7px; border: 3px solid #1b1a2e; border-radius: 14px; padding: 10px 14px 16px; display: grid; gap: 8px; }
+.coach-front { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-bottom: 10px; margin-bottom: 4px;
+  border-bottom: 3px dashed #1b1a2e55; font: 400 1.15rem var(--f-hand, cursive); text-transform: uppercase; letter-spacing: .16em; }
+.coach-door { justify-self: end; font-size: .85rem; background: #f6ab1c; padding: 2px 8px; border: 2px solid #1b1a2e; transform: rotate(4deg); }
+.coach-row { display: grid; grid-template-columns: 56px 56px 30px 56px 56px; column-gap: 6px; justify-content: center; }
+.coach-row .seat-gap { width: 56px; }
+.coach-aisle { align-self: stretch; margin: -4px 5px; background: repeating-linear-gradient(#1b1a2e1f 0 8px, transparent 8px 14px); }
+.coach-rear { display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 12px; }
+.coach-rear i { width: 30px; height: 12px; border-radius: 4px; background: #f6ab1c; border: 2px solid #1b1a2e; }
+.coach-rear span { font: 700 .75rem var(--f-mono, monospace); background: #1b1a2e; color: #fffaf0; padding: 4px 12px; border-radius: 3px; }
+.coach-wheel { position: absolute; z-index: -1; width: 22px; height: 66px; border-radius: 8px; background: repeating-linear-gradient(#1b1a2e 0 6px, #46455c 6px 9px); }
+.coach-wheel.front { top: 104px; } .coach-wheel.rear { bottom: 52px; }
+.coach-wheel.left { left: -19px; } .coach-wheel.right { right: -19px; }
+.coach-mirror { position: absolute; top: 48px; width: 20px; height: 32px; border-radius: 8px; background: #1b1a2e; border: 2px solid #fffaf0; }
+.coach-mirror.left { left: -26px; transform: rotate(-18deg); } .coach-mirror.right { right: -26px; transform: rotate(18deg); }
+
+/* ---------- page de réservation ---------- */
+.seat-panel { position: relative; background: #6c7ea9; box-shadow: 6px 7px 0 var(--navy, #1f2f57); }
+.seat-panel .legend { background: var(--card); color: var(--ink); padding: 8px 18px; border: 2px solid var(--ink); border-radius: 4px; transform: rotate(-1deg); font: 400 1.05rem var(--f-hand, cursive); }
+.seat-panel .legend span { gap: 4px; }
+.seat-deco { position: absolute; z-index: 1; }
+.seat-deco.d1 { top: 24%; left: 5%; } .seat-deco.d2 { top: 55%; right: 5%; } .seat-deco.d3 { bottom: 7%; left: 7%; }
+.booking .summary { background: var(--card); border-top: 12px solid #e4391f; box-shadow: 6px 7px 0 #1b1a2e33; }
+.booking .summary::before { content: ''; position: absolute; top: -24px; left: 50%; width: 120px; height: 26px; margin-left: -60px; background: #f6e3a8dd; transform: rotate(-3deg); }
+.booking .summary .h-sm { font-family: var(--f-circus, serif); color: #a81f1a; text-align: center; }
+.booking .summary .sum-route { border: 3px solid #a81f1a; border-radius: 10px; padding: 10px 12px; background: #fbe7bd; }
+.quota { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font: 400 1.1rem var(--f-hand, cursive); }
+.quota-dots { display: inline-flex; gap: 6px; }
+.quota-dots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); background: #fffdf7; }
+.quota-dots i.on { background: #25a055; }
+
+@media (max-width: 1100px) { .seat-deco { display: none; } }
+@media (max-width: 860px) {
+  .chair { --cw: 46px; }
+  .coach { margin: 6px 14px; padding: 0 6px; }
+  .coach-cabin { padding: 8px 4px 12px; }
+  .coach-row { grid-template-columns: 46px 46px 16px 46px 46px; column-gap: 4px; }
+  .coach-row .seat-gap { width: 46px; }
+  .coach-aisle { margin: -4px 2px; }
+  .coach-wheel { width: 14px; } .coach-wheel.left { left: -13px; } .coach-wheel.right { right: -13px; }
+  .coach-mirror { width: 14px; } .coach-mirror.left { left: -17px; } .coach-mirror.right { right: -17px; }
+  .seat-panel { padding: 14px 6px; }
+}
+@media (max-width: 370px) {
+  .chair { --cw: 40px; }
+  .coach-row { grid-template-columns: 40px 40px 10px 40px 40px; column-gap: 3px; }
+  .coach-row .seat-gap { width: 40px; }
+}
+
+/* car un peu plus petit (tout est réduit dans les mêmes proportions) */
+.coach { zoom: .78; }
+@media (max-width: 860px) { .coach { zoom: .92; } }
+
+/* ---------- fond : carte routière en papier ---------- */
+.seat-panel { background: #6c7ea9; isolation: isolate; }
+.seat-panel > .seatpicker, .seat-panel > .stack { position: relative; z-index: 2; }
+.route-map { position: absolute; inset: 12px; z-index: 0; pointer-events: none; }
+.route-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; background: #f3e6c8;
+  clip-path: polygon(0 .6%, 12% 0, 27% .8%, 45% .1%, 63% .9%, 80% 0, 100% .7%, 99.2% 20%, 100% 41%, 99% 63%, 100% 82%, 99.3% 100%, 84% 99.2%, 66% 100%, 49% 99.1%, 30% 100%, 14% 99.3%, 0 100%, .8% 79%, 0 58%, 1% 37%, 0 18%); }
+.route-map > svg path { vector-effect: non-scaling-stroke; }
+.rm-sea { fill: #a9d0d4; }
+.rm-foam { fill: none; stroke: #fffaf0; stroke-width: 5; }
+.rm-park { fill: #c3d3a0; }
+.rm-road { fill: none; stroke: #fffdf6; stroke-width: 9; stroke-linecap: round; }
+.rm-route-base { fill: none; stroke: #fffaf0; stroke-width: 13; stroke-linecap: round; }
+.rm-route { fill: none; stroke: #e4391f; stroke-width: 6; stroke-dasharray: 14 12; animation: rm-drive 1.4s linear infinite; }
+@keyframes rm-drive { to { stroke-dashoffset: -26; } }
+.rm-stop { position: absolute; display: grid; justify-items: center; gap: 4px; transform: translate(-50%, -64px); }
+.rm-stop span { display: grid; text-align: center; max-width: 130px; background: #1f2f57; color: #fffaf0; padding: 4px 12px 6px; font: 400 1.05rem/1.2 var(--f-display, serif); box-shadow: 3px 4px 0 #1b1a2e44; transform: rotate(-3deg); }
+.rm-stop small { font: 400 .85rem var(--f-hand, cursive); color: #f6ab1c; text-transform: uppercase; letter-spacing: .1em; }
+.rm-from { left: 15%; top: 36.7%; }
+.rm-to { left: 85%; top: 76.7%; }
+.rm-to span { background: #a81f1a; transform: rotate(3deg); }
+.seat-deco { z-index: 1; }
+.seat-deco.d1 { top: 16%; left: 6%; } .seat-deco.d2 { top: 36%; right: 6%; } .seat-deco.d3 { bottom: 7%; left: 7%; }
+@media (max-width: 1100px) { .rm-stop { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rm-route { animation: none; } }

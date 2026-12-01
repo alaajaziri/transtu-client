@@ -113,6 +113,19 @@ try {
   const bo = await api('POST', `/driver/trips/1/reservations/${r3.id}/board`, { token: d1.token });
   check('embarquer à la main (board)', bo.status === 200 && bo.body.stats.boarded === 3);
 
+  console.log('Limite de réservations');
+  const lim = (await api('POST', '/auth/register', { body: { name: 'Client Limite', email: 'limite@test.tn', phone: '22 555 666', password: 'secret1' } })).body.token;
+  const open = (await api('GET', '/trips')).body.trips.filter((t) => t.id !== 1 && t.status === 'scheduled' && new Date(t.departureTime) > new Date(Date.now() + 60000));
+  const book = (trip, seatNumber) => api('POST', '/reservations', { token: lim, body: { tripId: trip.id, seatNumber } });
+  const first = await book(open[0], 33);
+  const second = await book(open[1], 33);
+  // course : deux demandes simultanées pour la dernière place autorisée + une de trop
+  const both = await Promise.all([book(open[2], 33), book(open[3], 33)]);
+  check('3 réservations acceptées, la 4e refusée (même en parallèle)', first.status === 201 && second.status === 201 && both.map((r) => r.status).sort().join() === '201,409', { first: first.body.message ?? first.status, second: second.body.message ?? second.status, both: both.map((r) => r.body.message ?? r.status) });
+  check('message de limite', both.some((r) => /Limite atteinte/.test(r.body.message || '')));
+  await api('PATCH', `/reservations/${first.body.reservation.id}/cancel`, { token: lim });
+  check('après une annulation, on peut réserver à nouveau', (await book(open[4], 33)).status === 201);
+
   console.log('Statut du trajet');
   check('trajet passé en « boarding » automatiquement', (await store.trips.get(1)).status === 'boarding');
   check('transition interdite → 409', (await api('POST', '/driver/trips/1/status', { token: d1.token, body: { status: 'completed' } })).status === 409);
