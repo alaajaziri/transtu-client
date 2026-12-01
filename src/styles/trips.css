@@ -1,0 +1,55 @@
+/* ============ Cartes de trajet : billets en papier collé ============ */
+.tp { --tc: #e4391f; --foot: 104px; position: relative; display: grid; margin-top: 18px; transform: rotate(-1deg);
+  filter: drop-shadow(0 0 1px #1b1a2e) drop-shadow(5px 7px 0 #1b1a2e2e); transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+.trip-grid { row-gap: 24px; column-gap: 28px; }
+.trip-grid > :nth-child(3n+2) .tp { --tc: #2f55a4; transform: rotate(1deg); }
+.trip-grid > :nth-child(3n) .tp { --tc: #f6ab1c; transform: rotate(-.5deg); }
+.trip-grid .tp:hover, .trip-grid .tp:focus-within { transform: rotate(0) translateY(-6px); }
+
+/* papier avec deux encoches réellement découpées */
+.tp-paper { display: grid; grid-template-rows: auto 1fr var(--foot); min-width: 0;
+  background: #fffaf0 radial-gradient(#1b1a2e12 1px, transparent 1.3px) 0 0 / 6px 6px;
+  -webkit-mask: radial-gradient(circle 13px at 0 calc(100% - var(--foot)), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% calc(100% - var(--foot)), #0000 97%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 13px at 0 calc(100% - var(--foot)), #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% calc(100% - var(--foot)), #0000 97%, #000) right / 51% 100% no-repeat; }
+
+.tp-tape { position: absolute; z-index: 2; top: -11px; left: 38%; width: 92px; height: 24px; background: #f6e3a8d9; transform: rotate(-4deg); }
+.tp-sticker { position: absolute; z-index: 3; top: -30px; right: -14px; }
+
+/* bandeau de couleur au bord déchiré */
+.tp-head { display: grid; justify-items: start; gap: 6px; padding: 18px 20px 24px; background: var(--tc) radial-gradient(#ffffff2e 1px, transparent 1.4px) 0 0 / 7px 7px; color: #fffaf0;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 93% 92%, 85% 85%, 76% 95%, 66% 86%, 57% 93%, 47% 84%, 38% 94%, 28% 87%, 19% 96%, 10% 86%, 0 93%); }
+.tp-line { background: #fffaf0; color: #1b1a2e; padding: 3px 12px; font: 400 1.05rem var(--f-display); transform: rotate(-3deg); box-shadow: 2px 3px 0 #1b1a2e55; }
+.tp-date { font: 400 1.15rem var(--f-hand); text-transform: capitalize; }
+.trip-grid > :nth-child(3n) .tp-head { color: #1b1a2e; }
+
+.tp-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 12px 20px 18px; }
+.tp-route strong { display: block; font: 400 1.7rem/1.1 var(--f-display); }
+.tp-route span { display: inline-block; margin-top: 4px; padding: 1px 8px; background: #f3e2bd; font: 400 1.1rem var(--f-hand); transform: rotate(-2deg); }
+.tp-route .end { text-align: right; }
+.tp-route .end span { transform: rotate(2deg); }
+.tp-road { position: relative; display: flex; align-items: center; justify-content: space-between; min-width: 60px; height: 28px; }
+.tp-road::before { content: ''; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 3px dashed #1b1a2e66; }
+.tp-road i { position: relative; width: 13px; height: 13px; border-radius: 50%; border: 3px solid #1b1a2e; background: #fffaf0; }
+.tp-road i:last-child { background: var(--tc); }
+.tp-bus { position: absolute; left: calc(50% - 17px); top: 0; transition: left .7s ease; filter: drop-shadow(0 0 2px #fffaf0) drop-shadow(0 0 1px #fffaf0); }
+.tp-bus rect { fill: var(--tc); stroke: #1b1a2e; stroke-width: 2; }
+.tp-bus path { fill: #fffaf0; } .tp-bus circle { fill: #1b1a2e; }
+.tp:hover .tp-bus, .tp:focus-within .tp-bus { left: calc(100% - 40px); }
+
+/* talon détachable */
+.tp-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 14px; padding: 0 6px; border-top: 3px dashed #1b1a2e40; }
+.tp-meta { display: grid; justify-items: start; gap: 3px; min-width: 0; }
+.tp-price { font: 400 1.15rem var(--f-display); color: #a81f1a; padding: 2px 10px; border: 2.5px solid #a81f1a; border-radius: 50% 45% 52% 48%; transform: rotate(-4deg); }
+.tp-meta span { font: 400 1rem var(--f-hand); color: var(--mute); }
+.tp-meter { width: 118px; height: 9px; border: 2px solid #1b1a2e; border-radius: 6px 3px 7px 4px; background: #fffaf0; overflow: hidden; }
+.tp-meter i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #1f7f46 0 5px, #2fa45f 5px 8px); }
+.tp-stamp { font: 400 1rem var(--f-circus); color: #a81f1a; border: 3px double #a81f1a; padding: 6px 10px; transform: rotate(-8deg); text-transform: uppercase; }
+
+@media (max-width: 860px) {
+  .trip-grid .tp { transform: none; }
+  .trip-grid .tp:hover, .trip-grid .tp:focus-within { transform: translateY(-3px); }
+  .tp-sticker { right: -6px; }
+  .tp-route { padding: 12px 14px 16px; }
+  .tp-route strong { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tp-bus { transition: none; } }

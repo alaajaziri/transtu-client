@@ -8,6 +8,7 @@ import './styles/index.css';
 import './styles/driver.css';
 import './styles/collage.css';
 import './styles/seats.css';
+import './styles/trips.css';
 
 if (isEmbedded()) document.documentElement.classList.add('embedded');
 
