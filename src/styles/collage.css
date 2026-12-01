@@ -215,3 +215,11 @@ h1 .ransom { display: block; }
   75% { rotate: 10deg; scale: 1.12; }
 }
 @media (prefers-reduced-motion: reduce) { .sticker, .sticker:hover { animation: none; } }
+
+/* ---------- fond de tout le site : papier-carte collage ---------- */
+body { background: var(--paper) url('/bg-collage.svg') repeat 0 0 / 720px 720px; }
+.hero, .auth-brand { background: linear-gradient(#6c7ea9d9, #6c7ea9d9), var(--paper) url('/bg-collage.svg') repeat 0 0 / 720px 720px; }
+.pf-screen, .pf-screen iframe { background: var(--paper); }
+/* les textes posés directement sur le fond restent lisibles */
+.page-head .muted, .count, .auth-card .muted, .auth-alt { text-shadow: 0 0 4px var(--paper), 0 0 8px var(--paper); }
+@media (max-width: 860px) { body, .hero, .auth-brand { background-size: auto, 520px 520px; } body { background-size: 520px 520px; } }

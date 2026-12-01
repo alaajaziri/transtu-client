@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+  <!-- Motif répétable : bouts de papier, routes et petits dessins (original). Les routes entrent et sortent aux mêmes points. -->
+  <g opacity=".22">
+    <path fill="#a9d0d4" d="M470 70l130-24 46 62-30 78-112 14-52-60z"/>
+    <path fill="#c3d3a0" d="M46 430l104-30 62 52-24 88-108 12-48-58z"/>
+    <path fill="#f6c453" d="M300 300l76-18 34 44-26 52-80-8z"/>
+    <path fill="#ee8a72" d="M540 520l92-12 26 66-62 44-70-36z"/>
+  </g>
+  <g fill="none" stroke="#fffaf0" stroke-width="11" stroke-linecap="round">
+    <path d="M0 220C120 220 160 300 300 250S560 150 720 220"/>
+    <path d="M180 0C180 140 270 230 230 370S120 580 180 720"/>
+    <path d="M0 640C150 640 240 560 400 610S600 700 720 640"/>
+    <path d="M560 0C560 120 470 260 530 400S620 600 560 720"/>
+  </g>
+  <path fill="none" stroke="#c8291d" stroke-opacity=".28" stroke-width="3" stroke-dasharray="10 11" d="M0 470C140 470 200 160 380 140S540 470 720 470"/>
+  <g fill="none" stroke="#1f2f57" stroke-opacity=".15" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- épingle -->
+    <path d="M92 150s-24-27-24-45a24 24 0 0 1 48 0c0 18-24 45-24 45z"/><circle cx="92" cy="105" r="8"/>
+    <!-- car -->
+    <g transform="translate(300 480) rotate(-9)"><rect width="86" height="48" rx="11"/><path d="M10 12h17v14H10zM35 12h17v14H35zM60 12h17v14H60zM0 36h86"/><circle cx="20" cy="50" r="8"/><circle cx="66" cy="50" r="8"/></g>
+    <!-- billet -->
+    <g transform="translate(590 300) rotate(14)"><path d="M0 0h86v14a9 9 0 0 0 0 18v14H0V32a9 9 0 0 0 0-18z"/><path d="M62 4v38" stroke-dasharray="3 6"/></g>
+    <!-- réveil -->
+    <g transform="translate(90 300)"><circle cx="26" cy="30" r="24"/><path d="M26 17v13l10 6M4 12l10-10M48 12L38 2"/></g>
+    <!-- valise -->
+    <g transform="translate(420 40) rotate(-11)"><rect y="12" width="62" height="44" rx="7"/><path d="M19 12V2h24v10M16 12v44M46 12v44"/></g>
+    <!-- loupe -->
+    <g transform="translate(420 370)"><circle cx="20" cy="20" r="19"/><path d="M34 34l22 22"/></g>
+  </g>
+  <g fill="#a81f1a" fill-opacity=".16">
+    <path d="M262 80l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z"/>
+    <path d="M650 650l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z"/>
+    <path d="M110 590l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z"/>
+  </g>
+</svg>
