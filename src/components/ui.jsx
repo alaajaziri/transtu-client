@@ -1,4 +1,5 @@
 import Icon from './Icons';
+import Sticker from './collage/Sticker';
 import { statusLabel, statusTone } from '../utils/format';
 import { ApiError } from '../services/http';
 
@@ -22,7 +23,7 @@ export const ErrorBox = ({ error, onRetry }) => (
 
 export const Empty = ({ title, children, action }) => (
   <div className="empty">
-    <div className="empty-ill" aria-hidden="true"><i /><b /><i /></div>
+    <Sticker name="magnifier" size={96} tilt={-8} />
     <h3>{title}</h3>
     {children && <p>{children}</p>}
     {action}

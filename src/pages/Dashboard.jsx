@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Ransom from '../components/collage/Ransom';
 import { useAsync } from '../hooks/useAsync';
 import { reservationService } from '../services/reservationService';
 import { isCancelled, isUpcoming } from '../utils/format';
@@ -32,7 +33,7 @@ export default function Dashboard() {
       <header className="page-head">
         <div>
           <p className="eyebrow">Tableau de bord</p>
-          <h1>Bonjour{user?.name ? `, ${user.name.split(' ')[0]}` : ''} 👋</h1>
+          <h1><Ransom text={`Bonjour ${user?.name?.split(' ')[0] || ''}`} /></h1>
           <p className="muted">Voici l'état de vos voyages.</p>
         </div>
         <Link to="/trips" className="btn btn-primary btn-lg">Nouvelle réservation <Icon name="arrow" size={18} /></Link>

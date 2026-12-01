@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Ransom from '../components/collage/Ransom';
 import { useAsync } from '../hooks/useAsync';
 import { reservationService } from '../services/reservationService';
 import { tripService } from '../services/tripService';
@@ -34,7 +35,7 @@ export default function Confirmation() {
       <div className="success">
         <span className="success-ic"><Icon name="check" size={30} /></span>
         <p className="eyebrow">Réservation enregistrée</p>
-        <h1>Bon voyage !</h1>
+        <h1><Ransom text="Bon voyage !" /></h1>
         <p className="muted">Réservation n° <b className="mono">{data.number}</b></p>
       </div>
       {!data.status && <Alert tone="info">Le serveur n'a pas renvoyé de statut pour cette réservation.</Alert>}

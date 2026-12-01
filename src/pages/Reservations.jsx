@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAsync } from '../hooks/useAsync';
+import Ransom from '../components/collage/Ransom';
 import { reservationService } from '../services/reservationService';
 import { isMissing } from '../services/http';
 import { isCancelled, isUpcoming } from '../utils/format';
@@ -26,7 +27,7 @@ export default function Reservations() {
   return (
     <div className="container pad narrow-lg">
       <header className="page-head">
-        <div><p className="eyebrow">Historique</p><h1>Mes réservations</h1></div>
+        <div><p className="eyebrow">Historique</p><h1><Ransom text="Mes réservations" /></h1></div>
         <Link to="/trips" className="btn btn-primary">Nouvelle réservation</Link>
       </header>
 

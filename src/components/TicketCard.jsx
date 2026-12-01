@@ -28,6 +28,7 @@ export default function TicketCard({ reservation: r, passenger }) {
     <div>
       <div className="ticket-wrap ticket-print">
         <div className="ticket">
+          <div className="tk-admit" aria-hidden="true">★ Admis · 1 place ★</div>
           <div className="tk-main">
             <div className="tk-top"><span>TRANSTU · Billet numérique</span><StatusBadge status={r.status} /></div>
             <div className="tk-route">

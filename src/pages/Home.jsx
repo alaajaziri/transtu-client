@@ -4,13 +4,14 @@ import { useAuth } from '../context/AuthContext';
 import { useAsync } from '../hooks/useAsync';
 import { tripService } from '../services/tripService';
 import { uniqueStations } from '../utils/format';
+import Ransom from '../components/collage/Ransom';
+import Sticker from '../components/collage/Sticker';
 import RouteArt from '../components/RouteArt';
 import SearchForm from '../components/SearchForm';
 import TripCard from '../components/TripCard';
 import Icon from '../components/Icons';
 import Reveal from '../components/fx/Reveal';
 import BlurText from '../reactbits/BlurText';
-import RotatingText from '../reactbits/RotatingText';
 import { Empty, ErrorBox, Skeletons } from '../components/ui';
 
 const STEPS = [
@@ -28,17 +29,10 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <RouteArt />
         <div className="container hero-grid">
           <div className="hero-copy stagger">
             <p className="eyebrow"><span className="dot" /> Transport public · Tunisie</p>
-            <h1>
-              <RotatingText
-                texts={['Réservez votre place.', 'Recevez votre billet.', 'Voyagez sans attendre.']}
-                highlight
-                highlightColor="#f8af26"
-              />
-            </h1>
+            <h1><Ransom size="lg" text="Réservez votre place" /></h1>
             <BlurText
               className="lead"
               text="Plus de file d'attente. Choisissez votre siège, recevez votre billet avec QR code et voyagez l'esprit tranquille."
@@ -53,14 +47,19 @@ export default function Home() {
               {!isAuthenticated && <Link to="/register" className="btn btn-lg">Créer un compte</Link>}
             </div>
           </div>
-          <div className="hero-search"><SearchForm stations={stations} /></div>
+          <div className="hero-search">
+            <Sticker name="bus" size={104} tilt={-8} className="hs-bus" />
+            <Sticker name="clock" size={84} tilt={10} className="hs-clock" />
+            <SearchForm stations={stations} />
+            <Sticker name="megaphone" size={96} tilt={-12} className="hs-mega" />
+          </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
           <header className="section-head">
-            <div><p className="eyebrow">Au départ bientôt</p><h2>Prochains trajets</h2></div>
+            <div><p className="eyebrow">Au départ bientôt</p><h2><Ransom size="sm" text="Prochains trajets" /></h2></div>
             <Link to="/trips" className="link-arrow">Tout voir <Icon name="arrow" size={16} /></Link>
           </header>
           {loading && <Skeletons n={3} />}
@@ -74,12 +73,12 @@ export default function Home() {
 
       <section className="section section-alt">
         <div className="container">
-          <header className="section-head"><div><p className="eyebrow">Comment ça marche</p><h2>Trois étapes, zéro file</h2></div></header>
+          <header className="section-head"><div><p className="eyebrow">Comment ça marche</p><h2><Ransom size="sm" text="Trois étapes, zéro file" /></h2></div></header>
           <ol className="steps">
             {STEPS.map((s, i) => (
               <li key={s.n}>
-                <Reveal className="step" delay={i * 0.15} distance={50}>
-                  <span className="line-badge big">{s.n}</span>
+                <Reveal className={`step patch patch-${i}`} delay={i * 0.15} distance={50}>
+                  <Sticker name={['magnifier', 'pin', 'suitcase'][i]} size={92} tilt={i % 2 ? 6 : -6} />
                   <div><h3>{s.t}</h3><p>{s.d}</p></div>
                 </Reveal>
               </li>

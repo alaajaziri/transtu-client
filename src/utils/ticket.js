@@ -30,13 +30,22 @@ export async function downloadTicketPng(r, qrUrl) {
   const rr = (x, y, w, h, rad) => { g.beginPath(); g.roundRect(x, y, w, h, rad); };
   const font = (w, s) => `${w} ${s}px "Bricolage Grotesque", "Instrument Sans", Arial, sans-serif`;
 
-  g.fillStyle = '#f6f2e8'; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#009751'; rr(20, 20, 720, 420, 28); g.fill();
-  g.fillStyle = '#f8af26'; g.fillRect(20, 96, 720, 6);
-  g.fillStyle = '#fffdf8'; rr(740, 20, 340, 420, 28); g.fill();
+  // Même habillage "billet de cirque" qu'à l'écran
+  g.fillStyle = '#efe4cf'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#ecd6ae'; rr(20, 20, 1060, 420, 18); g.fill();
+  g.save(); rr(34, 34, 692, 392, 10); g.clip();
+  g.fillStyle = '#fbe7bd'; g.fillRect(34, 34, 692, 392);
+  g.fillStyle = '#2f6c8c';
+  for (let a = 0; a < 360; a += 15) {
+    g.beginPath(); g.moveTo(380, 200);
+    g.arc(380, 200, 700, (a * Math.PI) / 180, ((a + 7) * Math.PI) / 180); g.fill();
+  }
+  g.restore();
+  g.fillStyle = '#fbf0d5'; rr(50, 46, 660, 368, 12); g.fill();
 
-  g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
-  g.font = font(700, 20); g.globalAlpha = 0.8; g.fillText('TRANSTU · BILLET NUMÉRIQUE', 56, 70); g.globalAlpha = 1;
+  g.fillStyle = '#a81f1a'; g.textBaseline = 'alphabetic';
+  g.font = '400 22px "Rye", serif'; g.fillText('TRANSTU · BILLET NUMÉRIQUE', 56, 90);
+  g.fillStyle = '#1b1a2e';
 
   g.font = font(800, 54); g.fillText((r.trip.from || 'Départ').slice(0, 16), 56, 190);
   g.font = font(600, 28); g.globalAlpha = 0.7; g.fillText('vers', 56, 232); g.globalAlpha = 1;
@@ -48,7 +57,7 @@ export async function downloadTicketPng(r, qrUrl) {
   g.font = font(500, 20); g.globalAlpha = 0.8;
   g.fillText(`N° ${r.number}${r.passenger ? ` · ${r.passenger}` : ''}`.slice(0, 48), 190, 392); g.globalAlpha = 1;
 
-  g.setLineDash([10, 10]); g.strokeStyle = '#d8cfba'; g.lineWidth = 3;
+  g.setLineDash([2, 14]); g.lineCap = 'round'; g.strokeStyle = '#fbf4e4'; g.lineWidth = 7;
   g.beginPath(); g.moveTo(740, 40); g.lineTo(740, 420); g.stroke(); g.setLineDash([]);
 
   const img = new Image();

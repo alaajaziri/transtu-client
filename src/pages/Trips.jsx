@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAsync } from '../hooks/useAsync';
+import Ransom from '../components/collage/Ransom';
 import { tripService } from '../services/tripService';
 import { fmtLong, uniqueStations } from '../utils/format';
 import SearchForm from '../components/SearchForm';
@@ -21,7 +22,7 @@ export default function Trips() {
       <header className="page-head">
         <div>
           <p className="eyebrow">Trajets disponibles</p>
-          <h1>{f.from || f.to ? `${f.from || 'Partout'} → ${f.to || 'Partout'}` : 'Tous les trajets'}</h1>
+          <h1><Ransom text={f.from || f.to ? `${f.from || 'Partout'} → ${f.to || 'Partout'}` : 'Tous les trajets'} /></h1>
           {f.date && <p className="muted">{fmtLong(new Date(`${f.date}T00:00:00`))}</p>}
         </div>
       </header>

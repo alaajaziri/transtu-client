@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Ransom from '../components/collage/Ransom';
 import { useAsync } from '../hooks/useAsync';
 import { driverService } from '../services/driverService';
 import { fmtDay, fmtTime, sameDay } from '../utils/format';
@@ -48,7 +49,7 @@ export default function DriverHome() {
       <header className="page-head">
         <div>
           <p className="eyebrow">Espace chauffeur</p>
-          <h1>Bonjour{user?.name ? `, ${user.name.split(' ')[0]}` : ''}</h1>
+          <h1><Ransom text={`Bonjour ${user?.name?.split(' ')[0] || ''}`} /></h1>
           <p className="muted">Vos trajets à faire embarquer.</p>
         </div>
         <button type="button" className="btn" onClick={reload} disabled={loading}><Icon name="refresh" size={18} /> Actualiser</button>

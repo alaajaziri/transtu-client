@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Ransom from '../components/collage/Ransom';
 import { useAsync } from '../hooks/useAsync';
 import { tripService } from '../services/tripService';
 import { reservationService } from '../services/reservationService';
@@ -44,7 +45,7 @@ export default function Booking() {
   return (
     <div className="container pad">
       <header className="page-head">
-        <div><p className="eyebrow">Réservation</p><h1>Choisissez votre siège</h1></div>
+        <div><p className="eyebrow">Réservation</p><h1><Ransom text="Choisissez votre siège" /></h1></div>
         <Link to="/trips" className="btn btn-ghost">Changer de trajet</Link>
       </header>
 

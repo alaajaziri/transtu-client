@@ -1,0 +1,217 @@
+/* ============ Thème "Collage" ============
+   Chargé après index.css et driver.css : il redéfinit les variables et l'apparence.
+   Pour revenir à l'ancien style, retirer l'import dans main.jsx (et les composants collage). */
+:root {
+  --brand: #2f55a4;
+  --brand-d: #a81f1a;
+  --accent: #f6ab1c;
+  --sky: #2f6c8c;
+  --red: #c8291d;
+  --green: #1f7f46;
+  --ink: #1b1a2e;
+  --paper: #efe4cf;
+  --card: #fbf4e4;
+  --line: #d6c5a3;
+  --mute: #5d5668;
+  --slate: #6c7ea9;
+  --navy: #1f2f57;
+  --tomato: #e4391f;
+  --f-display: 'Alfa Slab One', Georgia, serif;
+  --f-circus: 'Rye', 'Alfa Slab One', serif;
+  --f-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* grain de papier */
+body { background: var(--paper) radial-gradient(#1b1a2e14 1px, transparent 1.3px) 0 0 / 7px 7px; }
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: 0; line-height: 1.15; }
+.eyebrow { font: 400 1.05rem/1 var(--f-hand); letter-spacing: .06em; background: var(--accent); color: var(--ink); padding: 5px 12px; transform: rotate(-1.5deg); }
+.eyebrow.light { color: var(--ink); }
+
+/* ---------- lettres découpées ---------- */
+.ransom { display: inline-block; font-size: 2.2rem; line-height: 1; text-transform: uppercase; }
+.ransom-sm { font-size: 1.45rem; }
+.ransom-lg { font-size: clamp(2rem, 4.4vw, 3.7rem); }
+.ransom-words { display: flex; flex-wrap: wrap; gap: .22em .4em; }
+.ransom-word { display: inline-flex; align-items: center; gap: .05em; }
+.rl { display: inline-block; padding: 3px; background: #fffaf0; filter: drop-shadow(2px 3px 0 #1b1a2e55);
+  clip-path: polygon(0 4%, 22% 0, 48% 3%, 76% 0, 100% 5%, 97% 38%, 100% 70%, 96% 100%, 68% 96%, 38% 100%, 12% 95%, 0 100%, 3% 62%); }
+.rl > span { display: grid; place-items: center; min-width: .95em; height: 1.28em; padding: 0 .1em;
+  clip-path: polygon(2% 0, 60% 3%, 100% 0, 98% 52%, 100% 100%, 45% 97%, 0 100%, 3% 48%); }
+.rl-0 { transform: rotate(-3deg); } .rl-0 > span { background: #e3d9cd; color: #14121a; font-family: 'Playfair Display', serif; font-weight: 900; }
+.rl-1 { transform: rotate(2deg); }  .rl-1 > span { background: #17151c; color: #e4391f; font-family: 'Alfa Slab One', serif; }
+.rl-2 { transform: rotate(-1deg); } .rl-2 > span { background: #2f55a4; color: #fffaf0; font-family: 'Abril Fatface', serif; }
+.rl-3 { transform: rotate(3deg); }  .rl-3 > span { background: #e8662c; color: #8f1a14; font-family: 'Playfair Display', serif; font-weight: 900; font-style: italic; }
+.rl-4 { transform: rotate(-2deg); } .rl-4 > span { background: #1f2f57; color: #f1e6d2; font-family: 'Anton', sans-serif; }
+.rl-5 { transform: rotate(1deg); }  .rl-5 > span { background: #a81f1a; color: #f6ab1c; font-family: 'Abril Fatface', serif; }
+.rl-6 { transform: rotate(-2.5deg); } .rl-6 > span { background: #f6ab1c; color: #1f2f57; font-family: 'Alfa Slab One', serif; }
+.rl-7 { transform: rotate(2.5deg); } .rl-7 > span { background: #5fb3a8; color: #14121a; font-family: 'Anton', sans-serif; }
+h1 .ransom { display: block; }
+
+/* ---------- autocollants ---------- */
+.sticker { flex: none; overflow: visible; transform: rotate(var(--tilt));
+  filter: drop-shadow(3px 0 0 #fffaf0) drop-shadow(-3px 0 0 #fffaf0) drop-shadow(0 3px 0 #fffaf0) drop-shadow(0 -3px 0 #fffaf0) drop-shadow(3px 5px 3px #1b1a2e40); }
+
+/* ---------- boutons, navigation ---------- */
+.btn { border-radius: 4px 12px 5px 10px; box-shadow: 3px 3px 0 var(--ink); }
+.btn-primary { background: var(--accent); }
+.btn-ghost { box-shadow: none; }
+.navbar { background: var(--card); border-bottom: 3px solid var(--ink); backdrop-filter: none; }
+.nav-links a { border-radius: 3px; font: 400 1.15rem var(--f-hand); }
+.nav-links a.active { background: var(--navy); color: #fffaf0; transform: rotate(-2deg); }
+.avatar-chip span { background: var(--tomato); }
+.preview-btn { border-radius: 4px; }
+
+/* ---------- accueil ---------- */
+.hero { background: var(--slate); border-bottom: 3px solid var(--ink); padding: 56px 0 76px; }
+.hero-copy > .eyebrow { margin-bottom: 22px; }
+.hero h1 { font-size: inherit; line-height: 1; letter-spacing: 0; margin-bottom: 8px; }
+.hero .lead { display: inline-block; background: var(--card); color: var(--ink); padding: 16px 20px; margin: 22px 0 26px; transform: rotate(-.8deg); box-shadow: 4px 5px 0 #1b1a2e55; }
+.hero-search { position: relative; padding: 64px 0 20px; }
+.hero-search .searchcard { transform: rotate(1deg); }
+.hero-search .sticker { position: absolute; z-index: 2; }
+.hs-bus { top: -14px; left: 4%; }
+.hs-clock { top: -6px; right: 4%; }
+.hs-mega { bottom: -48px; left: -26px; }
+
+.searchcard { position: relative; border-radius: 6px; box-shadow: 8px 9px 0 var(--navy); }
+.searchcard::before { content: ''; position: absolute; top: -13px; left: 50%; width: 130px; height: 26px; margin-left: -65px; background: #f6e3a8cc; transform: rotate(-3deg); }
+.searchcard.compact { box-shadow: 5px 6px 0 var(--navy); }
+.sc-head { font-weight: 400; }
+.sc-field input, .field input, .manual input { border-radius: 3px; background: #fffdf7; }
+.line-badge { border-radius: 3px; font-weight: 400; background: var(--navy); transform: rotate(-3deg); }
+.line-badge.big { background: var(--accent); border-radius: 50%; }
+
+.section-head h2 { margin-top: 4px; }
+.section-alt { background: var(--navy) radial-gradient(#ffffff14 1px, transparent 1.4px) 0 0 / 8px 8px; }
+.section-alt .eyebrow { color: var(--ink); }
+
+/* écussons dessinés à la main */
+.steps { align-items: stretch; }
+.steps li, .steps .reveal { display: grid; }
+.step.patch { flex-direction: column; align-items: center; text-align: center; padding: 26px 20px; color: #fffaf0; border: 4px solid var(--ink); outline: 3px dashed #fffaf099; outline-offset: -13px; border-radius: 28px 16px 32px 18px / 18px 30px 16px 28px; }
+.step.patch h3 { font: 400 1.9rem/1.1 var(--f-hand); text-transform: uppercase; }
+.step.patch p { color: inherit; font: 400 1.12rem/1.4 var(--f-hand); }
+.patch-0 { background: var(--tomato); transform: rotate(-2deg); }
+.patch-1 { background: #2f55a4; transform: rotate(1.5deg); }
+.patch-2 { background: #1f7f46; transform: rotate(-1deg); }
+
+.cta-band { background: var(--tomato); border-radius: 8px; transform: rotate(-.5deg); }
+.cta-band p { color: #fffaf0; font: 400 1.25rem var(--f-hand); }
+
+/* ---------- trajets : petits billets ---------- */
+.trip { position: relative; border-radius: 6px; box-shadow: 4px 5px 0 #1b1a2e33; border-top: 10px solid var(--tomato); }
+.trip-grid > :nth-child(3n+2) .trip { border-top-color: #2f55a4; }
+.trip-grid > :nth-child(3n) .trip { border-top-color: var(--accent); }
+.trip::before, .trip::after { content: ''; position: absolute; bottom: 76px; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.trip::before { left: -11px; } .trip::after { right: -11px; }
+.trip-route strong { font-weight: 400; font-size: 1.65rem; }
+.trip-meta b { font-weight: 400; }
+
+/* ---------- panneaux, états ---------- */
+.panel, .stat, .rcard, .pax { border-radius: 6px; }
+.panel { box-shadow: 5px 6px 0 #1b1a2e26; }
+.stat b, .rcard-date b, .sum-route strong, .sum-list .total dd, .tk-grid dd.big { font-weight: 400; letter-spacing: 0; }
+.stat { box-shadow: 4px 5px 0 #1b1a2e33; }
+.stats .stat:nth-child(odd) { transform: rotate(-1deg); }
+.stats .stat:nth-child(even) { transform: rotate(1deg); }
+.stat.accent { background: var(--tomato); }
+.stat.accent span { color: #fffaf0; }
+.rcard-date { border-radius: 3px; background: var(--navy); }
+.tabs button { border-radius: 3px; font: 400 1.05rem var(--f-hand); }
+.tabs button.on { background: var(--navy); color: #fffaf0; }
+.empty { border-radius: 8px; border-color: var(--ink); background: var(--card); }
+.alert, .missing, .badge { border-radius: 4px; }
+
+/* ---------- connexion / inscription ---------- */
+.auth-brand { background: var(--slate); border-right: 3px solid var(--ink); }
+.auth-brand h2 { margin: 18px 0 14px; }
+.auth-brand p:last-child { color: #fffaf0; font: 400 1.3rem var(--f-hand); }
+.auth-stickers { position: absolute; top: 8%; left: 10%; right: 10%; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 34px; }
+
+/* ---------- bus / sièges ---------- */
+.bus { background: #fffdf7; }
+.success .ransom { margin: 8px auto; }
+
+/* ---------- billet "cirque" ---------- */
+.ticket-wrap { filter: drop-shadow(5px 6px 0 #1b1a2e55); }
+.ticket { grid-template-columns: 70px minmax(0, 1fr) 230px; background: #ecd6ae; color: var(--ink); border-radius: 12px; -webkit-mask: none; mask: none; }
+.tk-admit { display: flex; align-items: center; justify-content: center; gap: 10px; writing-mode: vertical-rl; transform: rotate(180deg); font: 400 1.35rem/1 var(--f-circus); color: #a81f1a; text-transform: uppercase; border-left: 5px dotted var(--paper); white-space: nowrap; }
+.tk-main { margin: 12px 8px; padding: 20px; border: 3px solid #2f6c8c; border-radius: 8px; gap: 14px;
+  background: repeating-conic-gradient(from 0deg at 50% 38%, #2f6c8c 0 7deg, #fbe7bd 7deg 15deg); }
+.tk-top { justify-content: center; flex-wrap: wrap; font: 400 1rem var(--f-circus); letter-spacing: .06em; color: #a81f1a; background: #fbf0d5; padding: 8px 12px; border-radius: 6px; opacity: 1; }
+.tk-route { background: #fbf0d5; border: 3px solid #a81f1a; border-radius: 10px; padding: 14px; box-shadow: 0 4px 0 #1b1a2e44; text-align: center; color: #a81f1a; }
+.tk-route small { color: var(--ink); }
+.tk-route strong { font: 400 clamp(1.3rem, 2.8vw, 2rem)/1.15 var(--f-circus); letter-spacing: 0; }
+.tk-grid { background: #fbf0d5; border-radius: 8px; padding: 14px 16px; }
+.tk-grid dt { opacity: 1; color: #a81f1a; }
+.tk-stub { background: #ecd6ae; border-left: 5px dotted var(--paper); padding: 18px; }
+.tk-stub img { background: #fff; border-radius: 4px; width: 176px; height: 176px; }
+.tk-stub::before { content: '★ ★ ★'; color: #a81f1a; letter-spacing: .3em; }
+
+/* ---------- pied de page ---------- */
+.footer { background: var(--ink); border-top: 8px solid var(--accent); }
+.foot-in h4 { font: 400 1.4rem var(--f-hand); color: var(--accent); }
+.tabbar { border-radius: 8px; }
+
+@media (max-width: 860px) {
+  .ransom { font-size: 1.7rem; }
+  .ransom-sm { font-size: 1.2rem; }
+  .ransom-lg { font-size: clamp(1.55rem, 8.4vw, 2.6rem); }
+  .hero { padding: 28px 0 52px; }
+  .hero-search { padding-top: 54px; }
+  .hs-mega { display: none; }
+  .tabbar { border-radius: 8px; }
+  .tabbar a { border-radius: 4px; }
+  .ticket { grid-template-columns: 1fr; }
+  .tk-admit { writing-mode: horizontal-tb; transform: none; border: 0; padding: 14px 8px 0; font-size: 1.1rem; }
+  .tk-main { padding: 14px; border: 3px solid #2f6c8c; margin: 12px; }
+  .tk-stub { border-left: 0; border-top: 5px dotted var(--paper); }
+}
+@media print { .ticket { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .tk-main { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* le motif de fond reste derrière le texte, sans occuper de place */
+.cta-band > .cta-art { position: absolute; }
+
+/* la barre de navigation reste sur une ligne une fois connecté */
+.nav-links a, .nav-actions .btn, .preview-btn, .avatar-chip { white-space: nowrap; }
+@media (min-width: 861px) and (max-width: 1280px) {
+  .nav-in { gap: 12px; }
+  .nav-links a { padding: 7px 8px; font-size: 1.02rem; }
+  .data-source-label { display: none; }
+  .preview-btn { font-size: 0; gap: 0; padding: 9px 10px; } /* icône seule : le bouton reste disponible */
+}
+
+/* ---------- logo : ne jamais l'écraser ---------- */
+.nav-logo, .nav-logo .logo { flex: none; }
+.nav-logo .logo-img { height: 44px; width: auto; max-width: none; flex: none; }
+/* le conteneur est limité à 1180px : la barre compacte vaut pour tous les écrans de bureau */
+@media (min-width: 861px) {
+  .nav-in { gap: 12px; }
+  .nav-links a { padding: 7px 8px; font-size: 1.02rem; }
+  .data-source-label { display: none; }
+  .preview-btn { font-size: 0; gap: 0; padding: 9px 10px; }
+}
+@media (min-width: 861px) and (max-width: 1060px) {
+  .avatar-chip { display: none; }
+  .nav-links { gap: 0; }
+}
+@media (max-width: 860px) { .nav-logo .logo-img { height: 38px; } }
+
+/* ---------- autocollants animés ---------- */
+/* translate / rotate s'ajoutent à l'inclinaison (transform) sans l'écraser */
+.sticker { animation: sticker-float 4.5s ease-in-out infinite; }
+.sticker:nth-of-type(2n) { animation-duration: 5.6s; animation-delay: -2s; }
+.sticker:nth-of-type(3n) { animation-duration: 3.8s; animation-delay: -1s; }
+.sticker:hover { animation: sticker-wiggle .6s ease-in-out infinite; }
+.hero-search .sticker:hover { cursor: grab; }
+@keyframes sticker-float {
+  0%, 100% { translate: 0 0; rotate: -4deg; }
+  50% { translate: 0 -12px; rotate: 5deg; }
+}
+@keyframes sticker-wiggle {
+  0%, 100% { rotate: 0deg; scale: 1.12; }
+  25% { rotate: -10deg; scale: 1.12; }
+  75% { rotate: 10deg; scale: 1.12; }
+}
+@media (prefers-reduced-motion: reduce) { .sticker, .sticker:hover { animation: none; } }

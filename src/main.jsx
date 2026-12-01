@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext';
 import { isEmbedded } from './utils/embed';
 import './styles/index.css';
 import './styles/driver.css';
+import './styles/collage.css';
 
 if (isEmbedded()) document.documentElement.classList.add('embedded');
 
