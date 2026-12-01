@@ -1,7 +1,5 @@
 import { getToken } from '../utils/storage';
-
-const RAW = import.meta.env.VITE_API_URL || '/api';
-export const API_URL = RAW.replace(/\/+$/, '');
+import { getApiBaseUrl } from '../utils/dataSource';
 
 export class ApiError extends Error {
   constructor(message, status = 0, data = null) {
@@ -27,7 +25,11 @@ function extractMessage(data) {
 }
 
 export async function request(method, path, { body, params, auth = true } = {}) {
-  const url = new URL(API_URL + path, window.location.origin);
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) {
+    throw new ApiError('Set the real API URL in the database selector before using the real database.', 0);
+  }
+  const url = new URL(apiBaseUrl + path, window.location.origin);
   if (params) Object.entries(params).forEach(([k, v]) => v !== undefined && v !== null && v !== '' && url.searchParams.set(k, v));
 
   const headers = { Accept: 'application/json' };

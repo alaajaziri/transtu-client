@@ -2,6 +2,7 @@ import { call, isMissing } from './http';
 import { ENDPOINTS, SEARCH_PARAMS } from '../config/endpoints';
 import { normalizeTrip, unwrapList, unwrapObject, parseSeats } from '../utils/normalize';
 import { norm, sameDay } from '../utils/format';
+import { getApiBaseUrl } from '../utils/dataSource';
 
 const cache = new Map();
 
@@ -27,16 +28,21 @@ export const tripService = {
   },
 
   get(id, { fresh = false } = {}) {
-    if (fresh) cache.delete(String(id));
-    if (!cache.has(String(id))) {
+    const cacheKey = `${getApiBaseUrl()}:${id}`;
+    if (fresh) cache.delete(cacheKey);
+    if (!cache.has(cacheKey)) {
       const p = call(ENDPOINTS.trips.one(id)).then((r) => normalizeTrip(unwrapObject(r, ['trip', 'voyage', 'data', 'result']), id));
-      p.catch(() => cache.delete(String(id)));
-      cache.set(String(id), p);
+      p.catch(() => cache.delete(cacheKey));
+      cache.set(cacheKey, p);
     }
-    return cache.get(String(id));
+    return cache.get(cacheKey);
   },
 
-  invalidate(id) { cache.delete(String(id)); },
+  invalidate(id) {
+    for (const key of cache.keys()) {
+      if (key.endsWith(`:${id}`)) cache.delete(key);
+    }
+  },
 
   /** Trajet + état des sièges (toujours frais). */
   async seatState(id) {

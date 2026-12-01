@@ -9,7 +9,8 @@ process.env.DB_FILE = path.join(tmp, 'db.json');
 
 const { createApp } = await import('../src/app.js');
 const { store } = await import('../src/store/index.js');
-const { seedStore } = await import('../src/store/seed.js');
+const { createJsonStore } = await import('../src/store/jsonStore.js');
+const { ensureFutureDemoTrips, seedStore } = await import('../src/store/seed.js');
 const { buildQr } = await import('../src/services/qr.js');
 
 await seedStore(store);
@@ -125,6 +126,27 @@ try {
   check('mauvais mot de passe actuel → 401', (await api('PUT', '/users/me/password', { token: client.token, body: { currentPassword: 'x', newPassword: 'abcdef' } })).status === 401);
   check('changement de mot de passe', (await api('PUT', '/users/me/password', { token: client.token, body: { currentPassword: 'client123', newPassword: 'abcdef' } })).status === 200);
   check('nouveau mot de passe accepté', !!(await login('client@transtu.tn', 'abcdef')).token);
+
+  console.log('Fake demo trip refresh');
+  const staleStore = createJsonStore(path.join(tmp, 'stale-db.json'));
+  await seedStore(staleStore);
+  const seededUsers = [
+    await staleStore.users.findByEmail('client@transtu.tn'),
+    await staleStore.users.findByEmail('chauffeur1@transtu.tn'),
+  ];
+  const seededTrips = await staleStore.trips.list();
+  const seededReservations = await staleStore.reservations.listByUser(seededUsers[0].id);
+  for (const trip of seededTrips) {
+    await staleStore.trips.update(trip.id, { departureTime: new Date(Date.now() - 60000).toISOString() });
+  }
+  const refreshedCount = await ensureFutureDemoTrips(staleStore);
+  const refreshedTrips = await staleStore.trips.list();
+  check('expired fake trips are refreshed', refreshedCount > 0 && refreshedTrips.some((trip) => new Date(trip.departureTime) > new Date()));
+  check('refresh preserves accounts, reservations, and old trips', refreshedTrips.length === seededTrips.length + refreshedCount
+    && (await staleStore.users.findByEmail('client@transtu.tn')).id === seededUsers[0].id
+    && (await staleStore.users.findByEmail('chauffeur1@transtu.tn')).id === seededUsers[1].id
+    && (await staleStore.reservations.listByUser(seededUsers[0].id)).length === seededReservations.length);
+  check('refresh does nothing while future trips exist', await ensureFutureDemoTrips(staleStore) === 0);
 } catch (e) {
   failed++;
   console.error('ERREUR INATTENDUE', e);

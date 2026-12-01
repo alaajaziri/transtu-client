@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { authService } from '../services/authService';
 import { getStoredUser, getToken, setStoredUser, setToken, STORAGE_KEYS } from '../utils/storage';
+import { DATA_SOURCE_EVENT } from '../utils/dataSource';
 
 const Ctx = createContext(null);
 export const useAuth = () => useContext(Ctx);
@@ -31,9 +32,11 @@ export function AuthProvider({ children }) {
     const onStorage = (e) => { if (!e.key || [STORAGE_KEYS.T, STORAGE_KEYS.U].includes(e.key)) sync(); };
     window.addEventListener('storage', onStorage);
     window.addEventListener('transtu:unauthorized', logout);
+    window.addEventListener(DATA_SOURCE_EVENT, logout);
     return () => {
       window.removeEventListener('storage', onStorage);
       window.removeEventListener('transtu:unauthorized', logout);
+      window.removeEventListener(DATA_SOURCE_EVENT, logout);
     };
   }, [sync, logout]);
 

@@ -111,6 +111,13 @@ code { font-family: var(--f-mono); font-size: .9em; background: #0b163014; paddi
 .nav-links a:hover { color: var(--ink); }
 .nav-links a.active { background: var(--ink); color: var(--paper); }
 .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.data-source-control { display: flex; align-items: center; gap: 6px; position: relative; }
+.data-source-label { color: var(--mute); font-size: .78rem; font-weight: 700; }
+.data-source-control select, .data-source-url input { max-width: 150px; padding: 6px 9px; border: 1px solid var(--ink); border-radius: 9px; background: var(--card); font-size: .82rem; }
+.data-source-url { position: absolute; top: calc(100% + 10px); right: 0; z-index: 31; display: flex; align-items: center; gap: 6px; padding: 9px; border: 1px solid var(--ink); border-radius: 12px; background: var(--card); box-shadow: 3px 3px 0 var(--ink); }
+.data-source-url input { width: 220px; max-width: 45vw; }
+.data-source-url .btn { padding: 6px 10px; }
+.data-source-error { position: absolute; top: calc(100% + 8px); right: 0; width: max-content; max-width: 280px; color: var(--red); font-size: .78rem; }
 .preview-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 2px dashed var(--sky); background: #fff; color: var(--sky); font-weight: 700; font-size: .9rem; }
 .preview-btn:hover { background: var(--sky); color: #fff; border-style: solid; }
 .avatar-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 999px; text-decoration: none; font-weight: 700; background: #fff; border: 2px solid var(--ink); }
@@ -359,6 +366,8 @@ code { font-family: var(--f-mono); font-size: .9em; background: #0b163014; paddi
   .container { padding: 0 18px; }
   .pad { padding-top: 22px; padding-bottom: calc(110px + var(--safe-bottom)); }
   .nav-in { height: 58px; }
+  .data-source-label { display: none; }
+  .data-source-control select { padding: 5px 6px; }
   .nav-links, .preview-btn, .nav-desk { display: none; }
   .avatar-chip { display: none; }
   .tabbar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 10px; right: 10px; bottom: calc(10px + var(--safe-bottom)); z-index: 40; background: var(--ink); border-radius: 22px; padding: 6px; box-shadow: 0 10px 30px #0b163055; }

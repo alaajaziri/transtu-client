@@ -5,7 +5,7 @@
  * sont async pour que le remplacement ne change rien au reste du serveur.
  *
  *   users:        findById(id) findByEmail(email) create(data) update(id, patch)
- *   trips:        list() get(id) listByDriver(driverId) update(id, patch)
+ *   trips:        list() get(id) listByDriver(driverId) create(data) update(id, patch)
  *   reservations: get(id) findByNumber(number) listByUser(userId) listByTrip(tripId)
  *                 create(data) update(id, patch)
  *
@@ -70,6 +70,7 @@ export function createJsonStore(file = config.dbFile) {
       async list() { return clone(db.trips); },
       async get(id) { return clone(db.trips.find((t) => same(t.id, id))); },
       async listByDriver(driverId) { return clone(db.trips.filter((t) => same(t.driverId, driverId))); },
+      create: makeCreate('trips'),
       update: makeUpdate('trips'),
     },
     reservations: {

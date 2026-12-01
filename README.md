@@ -7,6 +7,12 @@ Deux interfaces dans une seule application :
 
 Inclut l'aperçu **« Voir sur mobile »** (cadre iPhone).
 
+## Choisir la base de données
+
+Le sélecteur **Database** dans la barre de navigation démarre sur **Fake DB**, qui utilise le serveur local et son stockage JSON (`server/data/db.json`). Il utilise `/api` par défaut; `VITE_FAKE_API_URL` permet de remplacer cette adresse si le serveur de démonstration est hébergé ailleurs. Choisissez **Real DB** pour appeler l'API de votre ami, puis saisissez son URL complète (par exemple `http://192.168.1.20:3000/api`) et enregistrez-la. L'API doit être accessible depuis votre appareil et autoriser les requêtes CORS de l'application. L'URL est conservée dans ce navigateur; `VITE_REAL_API_URL` peut aussi la fournir à l'avance. Le mode **Fake DB** n'utilise jamais `VITE_API_URL`.
+
+Changer de source déconnecte l'utilisateur pour éviter d'envoyer un jeton de session au mauvais serveur. Les deux API doivent respecter le contrat de routes décrit dans `API.md`.
+
 ## Démarrage rapide (client + serveur de démo)
 
 ```bash
@@ -22,15 +28,19 @@ npm run dev
 ```
 
 Au premier lancement, le serveur crée une base de démonstration (`server/data/db.json`) avec des trajets sur 7 jours,
-dont un départ dans ~45 min pour tester l'embarquement tout de suite.
+dont un départ dans ~45 min pour tester l'embarquement tout de suite. Si tous les trajets de démonstration ont expiré,
+le prochain démarrage du serveur en mode JSON ajoute des départs actualisés sans effacer les comptes ni les réservations.
 
 | Compte | E-mail | Mot de passe |
 |---|---|---|
 | Passager | `client@transtu.tn` | `client123` |
 | Chauffeur 1 | `chauffeur1@transtu.tn` | `driver123` |
 | Chauffeur 2 | `chauffeur2@transtu.tn` | `driver123` |
+| Passager démo | `amel@example.tn` | `client123` |
+| Passager démo | `yassine@example.tn` | `client123` |
+| Passager démo | `meriem@example.tn` | `client123` |
 
-Le rôle (`client` / `driver`) vient du serveur : après connexion, un chauffeur arrive sur `/driver`, un passager sur `/dashboard`.
+Ces comptes et les trajets de démonstration sont créés dans la base JSON locale; ils sont disponibles avec **Fake DB**, pas dans l'API réelle de votre ami. Le rôle (`client` / `driver`) vient du serveur : après connexion, un chauffeur arrive sur `/driver`, un passager sur `/dashboard`.
 
 ### Tester le scanner
 - `npm --prefix server run qr` écrit un PNG de QR par réservation dans `server/data/qr/` : affichez-le sur un autre écran et scannez-le depuis `/driver/trips/:id`.

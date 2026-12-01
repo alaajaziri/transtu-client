@@ -31,6 +31,15 @@ const ROUTES = [
   ['Sousse', 'Monastir', '41', 40, 2.5, 36, ['08:30', '18:00']],
 ];
 
+function makeTrip(route, departure, driverId) {
+  const [from, to, line, duration, price, seats] = route;
+  return {
+    line: `Ligne ${line}`, departure: from, destination: to,
+    departureTime: departure.toISOString(), arrivalTime: plus(departure, duration).toISOString(),
+    price, totalSeats: seats, driverId, status: 'scheduled',
+  };
+}
+
 export async function buildSeed() {
   const hash = (p) => bcrypt.hashSync(p, 8);
   const now = new Date();
@@ -50,14 +59,7 @@ export async function buildSeed() {
 
   const trips = [];
   let tid = 0;
-  const addTrip = (r, depart, driverId) => {
-    const [from, to, line, dur, price, seats] = r;
-    trips.push({
-      id: ++tid, line: `Ligne ${line}`, departure: from, destination: to,
-      departureTime: depart.toISOString(), arrivalTime: plus(depart, dur).toISOString(),
-      price, totalSeats: seats, driverId, status: 'scheduled',
-    });
-  };
+  const addTrip = (route, departure, driverId) => trips.push({ id: ++tid, ...makeTrip(route, departure, driverId) });
 
   // Un trajet très proche (pour tester l'embarquement tout de suite) : départ dans ~45 min
   addTrip(ROUTES[3], plus(now, 45), drivers[0]);
@@ -96,6 +98,35 @@ export async function buildSeed() {
     counters: { users: uid, trips: tid, reservations: rid },
     users, trips, reservations,
   };
+}
+
+export async function ensureFutureDemoTrips(targetStore) {
+  if (targetStore.kind !== 'json') return 0;
+
+  const now = new Date();
+  const existing = await targetStore.trips.list();
+  if (existing.some((trip) => trip.status === 'scheduled' && new Date(trip.departureTime) > now)) return 0;
+
+  const drivers = await Promise.all([
+    targetStore.users.findByEmail(DEMO_ACCOUNTS.driver1.email),
+    targetStore.users.findByEmail(DEMO_ACCOUNTS.driver2.email),
+  ]);
+  if (drivers.some((driver) => !driver)) {
+    throw new Error('Cannot refresh fake demo trips: the demo driver accounts are missing.');
+  }
+
+  const demoRoutes = [
+    [ROUTES[3], 45],
+    [ROUTES[0], 120],
+    [ROUTES[1], 360],
+    [ROUTES[2], 1440],
+    [ROUTES[4], 1800],
+    [ROUTES[5], 2880],
+  ];
+  for (const [index, [route, offset]] of demoRoutes.entries()) {
+    await targetStore.trips.create(makeTrip(route, plus(now, offset), drivers[index % drivers.length].id));
+  }
+  return demoRoutes.length;
 }
 
 export async function seedStore(store) {

@@ -225,6 +225,7 @@ export function createPostgresStore() {
       },
       get: (id) => get('trips', id),
       listByDriver: (driverId) => listBy('trips', 'driver_id', driverId),
+      create: create('trips'),
       update: update('trips'),
     },
     reservations: {
